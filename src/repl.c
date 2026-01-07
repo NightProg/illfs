@@ -236,34 +236,3 @@ int main() {
     return 0;
 }
 
-/*
-    int fd = open("/dev/loop0", O_RDWR);
-if (fd < 0) {
-fprintf(stderr, "Error opening /dev/loop0\n");
-}
-
-IllFS *fs = illfs_mkfs(fd);
-if (!fs) {
-fprintf(stderr, "Error creating filesystem\n");
-close(fd);
-return 1;
-}
-
-illfs_create_dir(fs, "/docs");
-illfs_create_dir(fs, "/docs/opoo");
-illfs_create_file(fs, "/docs/opoo/hello.txt");
-illfs_create_file(fs, "/docs/opoo/world.txt");
-illfs_write_file(fs, "/docs/opoo/hello.txt", "Hello, IllFS!", 13);
-illfs_write_file(fs, "/docs/opoo/world.txt", "Welcome to IllFS.", 18);
-illfs_sync(fs);
-illfs_list_directory(fs, "/docs");
-illfs_list_directory(fs, "/docs/opoo");
-char buffer[50] = {0};
-illfs_read_file(fs, "/docs/opoo/hello.txt", buffer, 13);
-printf("Read from hello.txt: %s\n", buffer);
-illfs_read_file(fs, "/docs/opoo/world.txt", buffer, 18);
-printf("Read from world.txt: %s\n", buffer);
-
-illfs_sync(fs);
-illfs_close(fs);
-*/
